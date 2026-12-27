@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10051d">
+<meta name="description" content="Діджей Кізи — інтерактивна музична гра">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>ДІДЖЕЙ КІЗИ</title>
+<style>
+:root{--bg:#10051d;--panel:#1c0b2d;--pink:#ff3eb5;--cyan:#35e7ff;--gold:#ffd36b;--white:#fff8ff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -15%,#48205d 0%,#1a092a 42%,#090411 100%);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{min-height:100svh;overflow-x:hidden}
+button{font:inherit}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,3vw,34px);position:sticky;top:0;z-index:5;background:#10051de8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+.brand{font-weight:1000;letter-spacing:.08em;font-size:clamp(18px,3vw,28px);text-shadow:0 0 18px #ff3eb577}
+.brand span{color:var(--cyan)}
+.top-actions{display:flex;gap:8px}
+.small-btn{border:1px solid #ffffff35;color:white;background:#ffffff12;border-radius:12px;padding:10px 13px;cursor:pointer}
+main{width:min(1440px,100%);margin:auto;padding:clamp(18px,3vw,34px)}
+.hero{text-align:center;margin:10px 0 26px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,68px);line-height:.98;margin:10px 0 12px;font-weight:1000;letter-spacing:.02em}
+h1 .pink{color:var(--pink);text-shadow:0 0 24px #ff3eb566}
+.subtitle{color:#d9c8e8;font-size:clamp(14px,2vw,18px);margin:0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+.goat-card{position:relative;overflow:hidden;border:1px solid #ffffff26;border-radius:20px;background:linear-gradient(145deg,#301344,#160920);padding:0;color:white;cursor:pointer;text-align:left;box-shadow:0 12px 30px #0005;transition:transform .18s,border-color .18s,box-shadow .18s}
+.goat-card:hover{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 16px 35px #ff3eb522}
+.goat-card img{width:100%;aspect-ratio:4/4.3;display:block;object-fit:cover;object-position:center 28%;background:#271238}
+.goat-card .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+.goat-card strong{font-size:clamp(13px,1.5vw,17px)}
+.goat-card .number{font-size:12px;color:var(--cyan);font-weight:900}
+.goat-card:focus-visible,.small-btn:focus-visible,.play-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.screen{display:none}
+.screen.active{display:block}
+.back-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.back-btn{border:1px solid #ffffff35;border-radius:12px;background:#ffffff12;color:white;padding:11px 15px;cursor:pointer}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1050px;margin:0 auto}
+.photo-wrap{position:relative;border-radius:26px;overflow:hidden;border:1px solid #ffffff30;box-shadow:0 0 50px #ff3eb522}
+.photo-wrap img{display:block;width:100%;max-height:72vh;aspect-ratio:4/4.3;object-fit:cover;object-position:center 28%}
+.track-panel{text-align:center;padding:clamp(10px,3vw,26px)}
+.track-kicker{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.25em}
+.track-title{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:12px 0 10px}
+.track-hint{color:#d9c8e8;margin:0 0 28px}
+.play-btn{width:100%;min-height:68px;border:0;border-radius:17px;margin:8px 0;padding:16px 18px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(16px,2vw,20px);font-weight:1000;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 24px #0005;transition:transform .15s,filter .15s}
+.play-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.play-btn.minus{background:linear-gradient(100deg,#ff3eb5,#a82cff);color:white}
+.play-btn.original{background:linear-gradient(100deg,#2be4f5,#3176ff);color:#07101f}
+.play-btn.is-playing{outline:3px solid var(--gold);outline-offset:3px}
+.status{min-height:26px;color:var(--gold);font-weight:700;margin-top:10px}
+.footer{text-align:center;color:#a995b9;font-size:12px;padding:28px 10px 10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.topbar{padding:12px}.brand{font-size:17px}.small-btn{padding:9px 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.goat-card{border-radius:15px}.goat-card .card-foot{padding:10px}.detail{grid-template-columns:1fr;gap:14px}.photo-wrap{max-width:440px;margin:auto;width:100%}.photo-wrap img{max-height:46svh;aspect-ratio:4/3.8}.track-panel{padding:6px 0 18px}.track-title{font-size:36px;margin:8px 0}.track-hint{margin-bottom:14px}.play-btn{min-height:60px;margin:7px 0}.back-row{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🐐 ДІДЖЕЙ <span>КІЗИ</span></div>
+  <div class="top-actions">
+    <button class="small-btn" id="homeFull" aria-label="Повний екран">⛶ <span class="desktop-label">Екран</span></button>
+  </div>
+</header>
+<main>
+  <section class="screen active" id="home">
+    <div class="hero">
+      <div class="eyebrow">10 козячих хітів • 20 версій • одна вечірка</div>
+      <h1>ОБИРАЙ СВОЮ <span class="pink">DJ-КІЗУ</span></h1>
+      <p class="subtitle">Тисни на козочку, обирай мінус або оригінал — і запалюй!</p>
+    </div>
+    <div class="grid" id="goatGrid"></div>
+  </section>
+
+  <section class="screen" id="player">
+    <div class="back-row">
+      <button class="back-btn" id="backBtn">← До всіх кіз</button>
+      <button class="small-btn" id="playerFull">⛶ Повний екран</button>
+    </div>
+    <div class="detail">
+      <div class="photo-wrap"><img id="selectedImage" alt="DJ-коза"></div>
+      <div class="track-panel">
+        <div class="track-kicker" id="trackNumber">DJ КОЗА №01</div>
+        <h2 class="track-title" id="trackTitle">Пісня</h2>
+        <p class="track-hint">Обери, яку версію вмикаємо</p>
+        <button class="play-btn minus" id="minusBtn"><span>▶</span> МІНУС</button>
+        <button class="play-btn original" id="originalBtn"><span>▶</span> ОРИГІНАЛ</button>
+        <div class="status" id="status" aria-live="polite">Музика готова до запуску</div>
+      </div>
+    </div>
+  </section>
+  <div class="footer">ДІДЖЕЙ КІЗИ • КЛУБНИЙ РЕЖИМ УВІМКНЕНО</div>
+</main>
+<audio id="audio" preload="none" playsinline></audio>
+<script>
+const songs = [{"id":1,"title":"Не п'яна","image":"assets/goats/goat-01.webp","minus":"assets/audio/track-01-minus.mp3","original":"assets/audio/track-01-original.mp3"},{"id":2,"title":"Німесіл","image":"assets/goats/goat-02.webp","minus":"assets/audio/track-02-minus.mp3","original":"assets/audio/track-02-original.mp3"},{"id":3,"title":"Фанат","image":"assets/goats/goat-03.webp","minus":"assets/audio/track-03-minus.mp3","original":"assets/audio/track-03-original.mp3"},{"id":4,"title":"Японія","image":"assets/goats/goat-04.webp","minus":"assets/audio/track-04-minus.mp3","original":"assets/audio/track-04-original.mp3"},{"id":5,"title":"Білі троянди","image":"assets/goats/goat-05.webp","minus":"assets/audio/track-05-minus.mp3","original":"assets/audio/track-05-original.mp3"},{"id":6,"title":"Врубай","image":"assets/goats/goat-06.webp","minus":"assets/audio/track-06-minus.mp3","original":"assets/audio/track-06-original.mp3"},{"id":7,"title":"Гоп-гоп","image":"assets/goats/goat-07.webp","minus":"assets/audio/track-07-minus.mp3","original":"assets/audio/track-07-original.mp3"},{"id":8,"title":"Дама древо","image":"assets/goats/goat-08.webp","minus":"assets/audio/track-08-minus.mp3","original":"assets/audio/track-08-original.mp3"},{"id":9,"title":"Зірочка","image":"assets/goats/goat-09.webp","minus":"assets/audio/track-09-minus.mp3","original":"assets/audio/track-09-original.mp3"},{"id":10,"title":"Мак","image":"assets/goats/goat-10.webp","minus":"assets/audio/track-10-minus.mp3","original":"assets/audio/track-10-original.mp3"}];
+const grid = document.getElementById('goatGrid');
+const home = document.getElementById('home');
+const player = document.getElementById('player');
+const audio = document.getElementById('audio');
+const statusEl = document.getElementById('status');
+const minusBtn = document.getElementById('minusBtn');
+const originalBtn = document.getElementById('originalBtn');
+let selected = null;
+let playingPath = null;
+
+songs.forEach(song => {
+  const card = document.createElement('button');
+  card.className = 'goat-card';
+  card.type = 'button';
+  card.innerHTML = `<img src="${song.image}" alt="DJ-коза ${song.id}" loading="lazy"><div class="card-foot"><strong>${song.title}</strong><span class="number">DJ ${String(song.id).padStart(2,'0')}</span></div>`;
+  card.addEventListener('click', () => openSong(song));
+  grid.appendChild(card);
+});
+
+function clearPlaying(){
+  audio.pause();
+  audio.currentTime = 0;
+  playingPath = null;
+  minusBtn.classList.remove('is-playing');
+  originalBtn.classList.remove('is-playing');
+  minusBtn.querySelector('span').textContent = '▶';
+  originalBtn.querySelector('span').textContent = '▶';
+}
+function openSong(song){
+  clearPlaying();
+  selected = song;
+  document.getElementById('selectedImage').src = song.image;
+  document.getElementById('selectedImage').alt = `DJ-коза ${song.title}`;
+  document.getElementById('trackTitle').textContent = song.title;
+  document.getElementById('trackNumber').textContent = `DJ КОЗА №${String(song.id).padStart(2,'0')}`;
+  statusEl.textContent = 'Музика готова до запуску';
+  home.classList.remove('active');
+  player.classList.add('active');
+  window.scrollTo(0,0);
+}
+async function toggleTrack(kind){
+  if(!selected) return;
+  const path = selected[kind];
+  const button = kind === 'minus' ? minusBtn : originalBtn;
+  if(playingPath === path && !audio.paused){
+    clearPlaying();
+    statusEl.textContent = 'Відтворення зупинено';
+    return;
+  }
+  clearPlaying();
+  playingPath = path;
+  audio.src = path;
+  audio.load();
+  try{
+    await audio.play();
+    button.classList.add('is-playing');
+    button.querySelector('span').textContent = 'Ⅱ';
+    statusEl.textContent = kind === 'minus' ? 'Зараз грає: МІНУС' : 'Зараз грає: ОРИГІНАЛ';
+  }catch(err){
+    playingPath = null;
+    statusEl.textContent = 'Не вдалося запустити. Натисни ще раз.';
+  }
+}
+minusBtn.addEventListener('click', () => toggleTrack('minus'));
+originalBtn.addEventListener('click', () => toggleTrack('original'));
+audio.addEventListener('ended', () => {
+  clearPlaying();
+  statusEl.textContent = 'Трек завершився';
+});
+document.getElementById('backBtn').addEventListener('click', () => {
+  clearPlaying();
+  player.classList.remove('active');
+  home.classList.add('active');
+  window.scrollTo(0,0);
+});
+async function fullscreen(){
+  try{
+    if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  }catch(e){}
+}
+document.getElementById('homeFull').addEventListener('click', fullscreen);
+document.getElementById('playerFull').addEventListener('click', fullscreen);
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
