@@ -107,7 +107,7 @@ songs.forEach(song => {
   const card = document.createElement('button');
   card.className = 'goat-card';
   card.type = 'button';
-  card.innerHTML = `<img src="${song.image}" alt="DJ-коза ${song.id}" loading="lazy"><div class="card-foot"><strong>${song.title}</strong><span class="number">DJ ${String(song.id).padStart(2,'0')}</span></div>`;
+  card.innerHTML = `<img src="${song.image}" alt="DJ-коза ${song.id}" loading="lazy"><div class="card-foot"><strong>ОБРАТИ КІЗУ</strong><span class="number">DJ ${String(song.id).padStart(2,'0')}</span></div>`;
   card.addEventListener('click', () => openSong(song));
   grid.appendChild(card);
 });
